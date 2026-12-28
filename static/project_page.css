@@ -1,0 +1,177 @@
+/* project_page.css: layout of project_page/index.html ("academic classic": the lab's SceneAligner / Nerfies look, rebuilt
+   without Bulma). The interactive widgets have their own stylesheet, map_widgets.css, themed by the .mw variables below. */
+:root { --text: #4a4a4a; --title: #363636; --ours: #8058a4; --link: hsl(204, 86%, 45%); --muted: #666; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* 2026-12-22 (the user): the text 25 % larger on a wide screen. The root size is 20 px from a 1120 px window up (where the
+   column reaches its full 1080 px), 16 px (the browser default, as before) up to 768 px (phones), and grows linearly in
+   between. Every size in rem follows it: the page's text and headings, the buttons and the widgets' text. The charts'
+   own labels (SVG text in px, with row heights fitted to them) keep their sizes. Media queries in px are not affected.
+   2026-12-22, later (the user: the phone page should look more like the page in a half-screen window): smaller on
+   phones, 14 px up to a 480 px window, growing to 16 px at 768 px (the "2" below is 16 px - 14 px: change both together). */
+:root { --text-size-wide: 20px; --text-size-phone: 14px; }
+html { font-size: clamp(16px, calc(16px + (100vw - 768px) * 4 / 352), var(--text-size-wide)); }
+@media (max-width: 768px) { html { font-size: clamp(var(--text-size-phone), calc(var(--text-size-phone) + (100vw - 480px) * 2 / 288), 16px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: 'Noto Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--text); background: #fff; }
+a { color: var(--link); }
+.skip { position: absolute; left: 8px; top: -60px; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { top: 8px; }
+/* 2026-12-22 (the user): one column for the whole page. The teaser, the section text and every panel are as wide as
+   --page-column on a wide screen (.container adds its 20 px padding on each side). Before, the text was 820 px wide, the
+   teaser and most panels 1080 px (.container.wide), the dataset panel 1280 px (.container.xwide), the teaser caption 980 px. */
+:root { --page-column: 1080px; }
+.container { max-width: calc(var(--page-column) + 40px); margin: 0 auto; padding: 0 20px; }
+.title, h1, h2, h3, h4 { font-family: 'Google Sans', 'Noto Sans', sans-serif; color: var(--title); font-weight: 600; }
+/* Reserve purple small caps for the method and dataset names. */
+.sc { font-variant: small-caps; color: var(--ours); font-weight: 700; white-space: nowrap; }
+:is(.justified, .panel-lead, .split-defs, .teaser-caption) b { color: inherit; font-weight: 700; }
+hr { border: 0; height: 2px; background: #f5f5f5; margin: 1.5rem 0; }
+section { padding: 2.2rem 0; }
+h2.section-title { font-size: 2rem; text-align: center; margin: 0 0 1.2rem; line-height: 1.2; }
+.section-title .sc { color: inherit; }
+h3.sub-title { font-size: 1.35rem; margin: 1.6rem 0 .6rem; }
+p { margin: 0 0 1rem; }
+.justified { text-align: justify; hyphens: auto; }
+:focus-visible { outline: 3px solid #1a73c9; outline-offset: 3px; }
+
+/* header */
+.hero { text-align: center; padding: 3rem 0 1.5rem; }
+.publication-title { font-size: 2.5rem; line-height: 1.2; margin: 0 0 .9rem; }
+.authors { font-family: 'Google Sans', sans-serif; font-size: 1.25rem; margin: 0 0 .2rem; }
+.authors .author-block { display: inline-block; margin: 0 .45rem; }
+.authors a { color: hsl(204, 86%, 45%); text-decoration: none; }
+.affiliations { font-family: 'Google Sans', sans-serif; font-size: 1.1rem; margin: .3rem 0 .35rem; }
+.affil-item { white-space: nowrap; }   /* a line breaks only between affiliations */
+.authors sup, .affiliations sup, .author-notes sup { font-size: .68em; margin-left: 1px; }
+.author-notes { font-family: 'Google Sans', sans-serif; font-size: .9rem; line-height: 1.45; color: #6b6b6b; margin: 0 0 1rem; }
+.publication-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: .4rem; }
+.button { display: inline-flex; align-items: center; gap: .45rem; background: #363636; color: #fff; border-radius: 9999px; padding: .5rem 1.25rem;
+  font-size: 1rem; text-decoration: none; border: 1px solid #363636; font-family: 'Noto Sans', sans-serif; line-height: 1.5; cursor: pointer; }
+.button:hover { background: #2f2f2f; }
+.button svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.button.is-outlined { background: transparent; color: #363636; }
+/* 2026-12-28: Code and Data before their release: muted, not clickable (white on #6b6b6b: contrast 5.3:1) */
+.button.is-coming-soon, .button.is-coming-soon:hover { background: #6b6b6b; border-color: #6b6b6b; cursor: default; }
+
+/* teaser video: the video once its files exist, a neutral placeholder of the same shape until then */
+.teaser { padding-top: .4rem; }
+.teaser-figure { margin: 0; }
+.teaser-media { position: relative; aspect-ratio: 16 / 9; background: #f2f2f2; border-radius: 6px; overflow: hidden; }
+.teaser-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.teaser-placeholder { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1rem;
+  font-family: 'Google Sans', sans-serif; color: #777; font-size: 1.1rem; background: repeating-linear-gradient(-45deg, #f4f4f4 0 14px, #efefef 14px 28px); }
+.teaser-placeholder[hidden] { display: none; }  /* display: grid above would otherwise override the hidden attribute */
+.teaser-media.is-missing video { visibility: hidden; }
+/* 2026-12-21: bottom above the video's "Modern maps © OpenStreetMap contributors" line (its top is 2.8 % of the frame's
+   height from the bottom; the last frame, with "Replay", stays on screen), was 10px, which covered the line's top */
+.teaser-toggle { position: absolute; right: 10px; bottom: calc(3.4% + 4px); font: 500 .85rem/1 'Google Sans', sans-serif; color: #fff; background: rgba(0, 0, 0, .55);
+  border: 1px solid rgba(255, 255, 255, .6); border-radius: 999px; padding: .4rem .8rem; cursor: pointer; }
+.teaser-toggle:hover { background: rgba(0, 0, 0, .7); }
+.teaser-toggle.is-replay::before { content: '\21BB'; margin-right: .35em; }   /* 2026-12-21: "↻ Replay" once the video has ended */
+.teaser-media.is-missing .teaser-toggle { display: none; }
+.teaser-caption { font-size: 1rem; color: var(--text); margin: .8rem 0 0; text-align: justify; hyphens: auto; }   /* 2026-12-22: as wide as the video (was at most 980 px) */
+
+/* figures, captions and credit lines (2026-12-07: text sits above the figures it explains) */
+figure { margin: 0; }
+.panel { background: #fafafa; border: 2px solid #ddd; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, .1); margin: 1.2rem 0 1.6rem; }
+.panel-title { background: #495057; color: #fff; padding: 12px 15px; border-radius: 8px; text-align: center; font-weight: bold; font-size: 1.35em; margin: 0 0 15px; font-family: 'Google Sans', sans-serif; }
+/* 2026-12-17 (the user): a one-line lead stays centred (the box shrinks to the text); a longer one starts from the left
+   (was centred, at most 780 px wide). 2026-12-18: at most 820 px, the width of the text outside the panels then.
+   2026-12-22: the text outside is now as wide as the panels, so a lead may use the panel's whole inner width */
+.panel-lead { text-align: left; color: var(--text); line-height: 1.6; margin: 0 auto 12px; width: fit-content; max-width: 100%; }
+.lead { text-align: center; color: #495057; margin: 0 auto 1rem; max-width: 780px; }
+.map-credit { font-size: .84rem; color: var(--muted); text-align: center; margin: .55rem auto 0; max-width: 860px; line-height: 1.45; }
+.map-credit a { color: inherit; }
+.widget-box { background: #fff; border: 2px solid #d0d0d0; border-radius: 10px; padding: 12px 16px 8px; }
+/* Three Test Splits: "Standard: ..." starts where "We consider ..." starts (2026-12-21). 2026-12-22: the lead and the
+   definitions share one box, as wide as the longer of them and centred, so they line up whether the lead takes one line
+   (centred, as every one-line lead) or more (was: the definitions as wide as the lead's 820 px cap) */
+.split-intro { width: fit-content; max-width: 100%; margin: 0 auto .9rem; }
+.split-intro .panel-lead { width: auto; margin: 0 0 12px; }
+.split-defs { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; font-size: 1rem; color: var(--text); }
+.chart-title { font-family: 'Google Sans', sans-serif; font-size: 1.15rem; color: var(--title); text-align: center; margin: 1.1rem 0 .5rem; }
+#method-comparison { scroll-margin-top: 1rem; }
+#results .mw-gbars-legend { justify-content: center; column-gap: clamp(.65rem, 3vw, 1.8rem); }
+#method-chart .mw-gbars-legend li:first-child { color: var(--ours); font-weight: 700; font-variant: small-caps; }
+pre { background: #f5f5f5; padding: 1.25em 1.5em; overflow-x: auto; font-size: .9em; border-radius: 6px; color: #363636; position: relative; }
+.copy-btn { position: absolute; right: 10px; top: 10px; padding: .25rem .8rem; font-size: .85rem; }
+footer { background: #fafafa; padding: 2.5rem 0 4rem; margin-top: 2rem; font-size: .92rem; }
+footer h2 { font-size: 1.3rem; margin: 0 0 .6rem; }
+footer ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+footer li { margin: .2rem 0; }
+/* Map credits: two collapsed lists (maps on this page, maps in the paper's figures) */
+/* 2026-12-10 comments: Credits is folded under its heading until the reader opens it */
+.credits-fold > summary { cursor: pointer; list-style: none; }
+.credits-fold > summary::-webkit-details-marker { display: none; }
+.credits-fold > summary h2 { display: inline-flex; align-items: center; gap: .5rem; margin: 0; }
+.credits-fold > summary h2::before { content: ''; width: .5em; height: .5em; border: solid currentColor; border-width: 0 .14em .14em 0;
+  transform: rotate(-45deg); transition: transform .15s; margin-right: .1em; }
+.credits-fold[open] > summary h2::before { transform: rotate(45deg) translate(-.1em, -.1em); }
+.credits-fold > summary:focus-visible { outline: 2px solid var(--title, #333); outline-offset: 4px; border-radius: 4px; }
+.credits-fold[open] > summary { margin-bottom: .6rem; }
+@media (prefers-reduced-motion: reduce) { .credits-fold > summary h2::before { transition: none; } }
+.credits-group { margin: .5rem 0; border-top: 1px solid var(--line, #e3e3e3); padding-top: .45rem; }
+.credits-group summary { cursor: pointer; font-family: 'Google Sans', sans-serif; color: var(--title); font-size: 1.02rem; }
+
+/* widgets in this theme */
+.mw { --mw-accent: #363636; --mw-ours: var(--ours); --mw-font: 'Noto Sans', sans-serif; --mw-head-font: 'Google Sans', 'Noto Sans', sans-serif; --mw-mat: #f2f2f2;
+  --mw-line: #d5d5d5; --mw-wash: #f3f3f3; --mw-muted: #5c5c5c; --mw-ink: #363636; --mw-site: #b3452c; --mw-star-selected: #f2c40c; --mw-gain: #1b7f3b; }
+
+/* method overview: (a) above the video of (b) */
+.method-flow { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; margin-top: 1rem; }
+.method-flow .panel { margin: 0; display: flex; flex-direction: column; }
+.flow-arrow { display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: 1.7rem; line-height: 1; padding: .35rem 0; }
+.arrow-ab::before { content: '↓'; }
+.coarse-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: center; width: 100%; max-width: 880px; margin: 0 auto; }
+.step-a .method-legend { max-width: 880px; width: 100%; margin-left: auto; margin-right: auto; }
+.method-video { width: 100%; max-width: 1040px; margin: 0 auto; }
+.method-video video { outline: 1px solid #d0d0d0; }
+.video-labels { display: grid; }
+.video-labels span { grid-row: 1; }
+.video-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .5rem; margin-top: .6rem; font-family: 'Google Sans', sans-serif; }
+.video-controls button { font: inherit; font-size: .95rem; color: var(--title); background: #fff; border: 1px solid #c9c9c9; border-radius: 999px; padding: .3rem .85rem; min-height: 34px; cursor: pointer; }
+.video-controls button:hover { background: #f3f3f3; }
+.video-controls button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.video-toggle { min-width: 5.2em; }
+.video-phases { display: inline-flex; flex-wrap: wrap; gap: .4rem; }
+.method-fig { margin: 0; }
+.method-fig img { display: block; width: 100%; height: auto; outline: 1px solid #363636; outline-offset: -1px; }
+.method-fig figcaption, .video-labels span { font-family: 'Google Sans', sans-serif; font-size: 1rem; text-align: center; color: var(--title); margin: 0 0 .35rem; line-height: 1.3; }
+.llm-box { display: flex; align-items: center; gap: 4px; font-family: 'Google Sans', sans-serif; color: var(--title); }
+.llm-box b { display: block; border: 2px solid #363636; border-radius: 8px; background: #efebf5; padding: .55rem .5rem; text-align: center; font-size: .98rem; line-height: 1.2; max-width: 7.2em; }
+.flow-to::before { content: '→'; font-size: 1.2rem; color: #363636; }
+.method-legend { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem 1.3rem; margin: 0 0 .5rem; padding: 0; font-family: 'Google Sans', sans-serif; font-size: 1rem; color: var(--title); }
+.method-legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.key { display: inline-block; width: 30px; height: 0; border-top: 3px solid #7a5ba6; }
+.key-gt { border-top: 3px dashed #000; }
+
+
+/* 2026-12-22 (the user: the phone page more like the half-screen page): on a phone, method (a) stays one row (input map,
+   the LLM, modern map) with a smaller LLM box, instead of the three stacked under each other */
+@media (max-width: 520px) {
+  .coarse-flow { gap: 3px; }
+  .llm-box { gap: 2px; }
+  .llm-box b { font-size: .8rem; padding: .35rem .3rem; max-width: 5.6em; border-width: 1.5px; }
+  .flow-to::before { font-size: 1rem; }
+  .method-fig figcaption, .video-labels span { font-size: .9rem; }
+  .method-legend { justify-content: flex-start; font-size: .9rem; }
+}
+@media (max-width: 768px) {
+  .publication-title { font-size: 1.75rem; }
+  .authors .author-block { display: inline-block; white-space: nowrap; margin: 0 .35rem; }
+  .author-notes { font-size: .85rem; padding: 0 .5rem; }
+  /* 2026-12-22: the link buttons in a row as on a wider screen (they were stacked, each 80 % of the width) */
+  .publication-links { gap: 6px; }
+  .publication-links .button { padding: .4rem .85rem; gap: .35rem; }
+  h2.section-title { font-size: 1.6rem; }
+  .panel { padding: 12px; }
+  .widget-box { padding: 10px 10px 6px; }
+}
+
+/* 2026-12-09: one small OpenStreetMap credit under a figure with modern maps (the maps' sources are listed under Map
+   Credits at the end of the page); the Sources section's sub-heads */
+.osm-credit { font-size: .76rem; color: var(--muted); text-align: right; margin: .35rem 0 0; line-height: 1.4; }
+.osm-credit a { color: inherit; }
+.mw-osm-credit a { color: inherit; }
+.credits-sub { font-size: 1.2rem; font-weight: 600; margin: 1.1rem 0 .4rem; }

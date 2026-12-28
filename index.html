@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Hua Zhou, Junho Kim, Junhyeong Cho, Hadar Averbuch-Elor">
+  <meta name="description" content="Where on Earth Was That? Aligning Maps through Time. MapAligner and the Atlas through Time dataset.">
+  <title>Where on Earth Was That? Aligning Maps through Time</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,700|Castoro" rel="stylesheet">
+  <!-- ?v= on the page's own stylesheets and scripts: a changed file gets a new address, so browsers and the proxy in front
+       of the report server (which sends no Cache-Control) do not keep showing the old copy. Change it whenever one of them
+       changes (2026-12-18). -->
+  <link rel="stylesheet" href="static/project_page.css?v=2026-12-28.1">
+  <link rel="stylesheet" href="static/map_widgets.css?v=2026-12-24.3">
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to the abstract</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8.5 12h9v1.6h-9V12zm0 3.4h9V17h-9v-1.6zm0 3.4h6v1.6h-6v-1.6z"/></symbol>
+  <symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4V3zm2 2v14h12V9h-4V5H6zm2.2 4.5h2.1l1.7 2.6 1.7-2.6h2.1l-2.7 3.9 2.9 4.1h-2.1L12 14l-1.9 2.5H8l2.9-4.1-2.7-3.9z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.6 6.2 3 12l5.6 5.8 1.4-1.4L5.8 12 10 7.6 8.6 6.2zm6.8 0L14 7.6l4.2 4.4-4.2 4.4 1.4 1.4L21 12l-5.6-5.8z"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M12 2C7 2 4 3.6 4 5.5v13C4 20.4 7 22 12 22s8-1.6 8-3.5v-13C20 3.6 17 2 12 2zm0 2c3.9 0 6 1.1 6 1.5S15.9 7 12 7 6 5.9 6 5.5 8.1 4 12 4zm6 14.5c0 .4-2.1 1.5-6 1.5s-6-1.1-6-1.5v-2.6C7.4 16.6 9.5 17 12 17s4.6-.4 6-1.1v2.6zm0-5c0 .4-2.1 1.5-6 1.5s-6-1.1-6-1.5v-2.6C7.4 11.6 9.5 12 12 12s4.6-.4 6-1.1v2.6zm0-5c0 .4-2.1 1.5-6 1.5S6 8.9 6 8.5V7.9C7.4 8.6 9.5 9 12 9s4.6-.4 6-1.1v.6z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 6h7v7H7.5c0 2 1 3.2 3 3.5V19c-4-.3-6.5-2.8-6.5-7V6zm9 0h7v7h-3.5c0 2 1 3.2 3 3.5V19c-4-.3-6.5-2.8-6.5-7V6z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="container">
+    <h1 class="publication-title">Where on Earth Was That?<br>Aligning Maps through Time</h1>
+    <p class="authors">
+      <span class="author-block"><a href="https://damaolucky.github.io/" target="_blank" rel="noopener">Hua Zhou</a><sup>* 2</sup></span>
+      <span class="author-block"><a href="https://www.junhokim-xyz.com/" target="_blank" rel="noopener">Junho Kim</a><sup>* 1</sup></span>
+      <span class="author-block"><a href="https://jhcho99.github.io/" target="_blank" rel="noopener">Junhyeong Cho</a><sup>1</sup></span>
+      <span class="author-block"><a href="https://www.cs.cornell.edu/~he93/" target="_blank" rel="noopener">Hadar Averbuch-Elor</a><sup>1</sup></span>
+    </p>
+    <p class="affiliations"><span class="affil-item"><sup>1</sup>Cornell University</span>, <span class="affil-item"><sup>2</sup>University of Wisconsin–Madison</span></p>
+    <p class="author-notes"><sup>*</sup>Equal contribution.</p>
+    <nav class="publication-links" aria-label="Paper links">
+      <a class="button" href="#"><svg aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
+      <a class="button" href="#"><svg aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a>
+      <!-- 2026-12-28: Code and Data are not released yet: a label, not a link (was href="#") -->
+      <span class="button is-coming-soon"><svg aria-hidden="true"><use href="#i-code"/></svg><span>Code (Coming Soon)</span></span>
+      <span class="button is-coming-soon"><svg aria-hidden="true"><use href="#i-data"/></svg><span>Data (Coming Soon)</span></span>
+      <a class="button" href="#bibtex"><svg aria-hidden="true"><use href="#i-quote"/></svg><span>BibTeX</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Teaser: the globe-and-zoom video (made separately into media/teaser_video/). Until its files exist, a placeholder of
+     the same shape is shown (static/init_page_widgets.js, teaserVideo). 2026-12-21: played once, not looped; it ends on
+     the world map and its button then reads "Replay". -->
+<section id="teaser" class="teaser" aria-label="Teaser video">
+  <div class="container">
+    <figure class="teaser-figure">
+      <div class="teaser-media" data-teaser>
+        <video autoplay muted playsinline preload="auto" width="1600" height="900" poster="media/teaser_video/teaser_globe_zoom_poster.jpg?v=2026-12-22.6"
+               aria-label="Silent video. A globe zooms in on Cairo and Bogotá, comparing old and modern maps. Six maps of Lower Manhattan show changes from 1860 to 1906. The globe unfolds into a world map with examples from six continents.">
+          <source src="media/teaser_video/teaser_globe_zoom.mp4?v=2026-12-22.6" type="video/mp4">
+          <source src="media/teaser_video/teaser_globe_zoom.webm?v=2026-12-22.6" type="video/webm">
+        </video>
+        <script>(function (v) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.removeAttribute('autoplay'); v.pause(); } })(document.currentScript.previousElementSibling);</script>
+        <div class="teaser-placeholder" hidden>Teaser video in preparation</div>
+        <button type="button" class="teaser-toggle" data-teaser-toggle>Pause</button>
+      </div>
+      <figcaption class="teaser-caption">We introduce <span class="sc">Atlas through Time</span>, a large-scale dataset of maps spanning diverse countries and eras, paired with modern maps that anchor them to a common geographic coordinate frame. Using our dataset, we present <span class="sc">MapAligner</span>, an automated pipeline for aligning maps from arbitrary time periods to the modern references.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<hr>
+<section id="abstract" aria-labelledby="abstract-title">
+  <div class="container">
+    <h2 class="section-title" id="abstract-title">Abstract</h2>
+    <p class="justified">From Ptolemy’s world map to Google Maps, maps have served for centuries as one of the most fundamental representations for depicting geographic reality. Yet for maps spanning diverse geographic regions and eras, answering a seemingly simple question—“where on Earth was that?”—remains challenging, as their alignment with modern geographic coordinates still relies heavily on manually identified correspondences. To address this challenge, we introduce a new dataset, <span class="sc">Atlas through Time</span>, that assembles maps depicting places around the world across several centuries into an atlas grounded to modern geographic coordinates through crowdsourced point correspondences. Building on our dataset, we propose <span class="sc">MapAligner</span>, a fully automated <b>coarse-to-fine pipeline</b> that uses a multimodal large language model for coarse geographic localization and a fine-tuned 2D foundation model for estimating fine-grained correspondences. We demonstrate that our approach outperforms existing methods and generalizes to unseen cartographic styles, even supporting direct alignment between <b>maps drawn in different eras</b>, despite being trained only to match historical maps with modern maps rendered in a single style. Moreover, we show that our method can bootstrap its own training using predicted correspondences from additional maps that lack ground-truth point matches, yielding further improvements in alignment accuracy.</p>
+  </div>
+</section>
+
+<hr>
+<section id="dataset" aria-labelledby="dataset-title">
+  <div class="container">
+    <h2 class="section-title" id="dataset-title">The <span class="sc">Atlas through Time</span> Dataset</h2>
+    <p class="justified">We built <span class="sc">Atlas through Time</span>, a large-scale dataset of maps drawn over time and anchored to modern map references, by collecting <b>45,873 maps from 222 countries</b>. From the full dataset, we curate splits for training and testing map alignment. The training and test splits contain maps from <b>disjoint sets of countries</b>, which makes it possible to benchmark how map alignment generalizes to unseen regions across the globe, unlike prior datasets that covered specific cities or regions.</p>
+  </div>
+  <div class="container">
+    <div class="panel">
+      <h3 class="panel-title">Explore the Dataset: Maps by Year and Country</h3>
+      <p class="panel-lead">Below, we show the <span data-top-k>six</span> countries with the most dated maps on each continent, followed by all other countries. Every circle is a dated map, placed at its <b>year</b> and sized by its <b>extent</b>. Hover over the <b>ringed maps</b> to see each beside its modern map, with matching ground control points. Scroll over either map to zoom, then drag to pan.</p>
+      <div class="widget-box"><div id="dataset-viewer"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<section id="method" aria-labelledby="method-title">
+  <div class="container">
+    <h2 class="section-title" id="method-title">Method Overview</h2>
+    <p class="justified"><span class="sc">MapAligner</span> aligns a map from any era in two steps: (a) a <b>multimodal LLM</b> predicts the map’s footprint as a bounding box, over which we render the modern map, and (b) <b>fine-tuned DINOv3 features</b> are matched between the two maps, followed by RANSAC-based affine map fitting.</p>
+  </div>
+  <div class="container">
+    <div class="method-flow" id="method-flow">
+      <article class="panel method-step step-a" aria-labelledby="step-a-title">
+        <h3 class="panel-title" id="step-a-title">(a) Coarse Localization with Multi-Modal LLM</h3>
+        <ul class="method-legend">
+          <li><span class="key key-pred" aria-hidden="true"></span>Predicted bounding box</li>
+          <li><span class="key key-gt" aria-hidden="true"></span>Ground truth</li>
+        </ul>
+        <div class="coarse-flow">
+          <figure class="method-fig">
+            <figcaption>Input map</figcaption>
+            <img src="media/method_panels/mexico_city_1907_input.webp" width="1400" height="1068" loading="lazy"
+                 alt="Input map: Plano de la Ciudad de México, 1907.">
+          </figure>
+          <div class="llm-box"><span class="flow-to" aria-hidden="true"></span><b>Multimodal LLM</b><span class="flow-to" aria-hidden="true"></span></div>
+          <figure class="method-fig">
+            <figcaption>Modern map</figcaption>
+            <div data-method-coarse>
+              <img src="media/method_panels/mexico_city_coarse_context.webp" width="1400" height="1068" loading="lazy"
+                   alt="Modern map of Mexico City with the bounding box predicted by the LLM and the dashed ground-truth box.">
+            </div>
+          </figure>
+        </div>
+      </article>
+      <div class="flow-arrow arrow-ab" aria-hidden="true"></div>
+      <article class="panel method-step step-b" aria-labelledby="step-b-title">
+        <h3 class="panel-title" id="step-b-title">(b) Fine Alignment with Fine-tuned DINOv3</h3>
+        <div class="method-video" data-method-video>
+          <div class="video-labels" style="grid-template-columns: minmax(0, 668fr) minmax(0, 41fr) minmax(0, 727fr)">
+            <span class="method-label" style="grid-column: 1">Input map</span><span class="method-label" style="grid-column: 3">Modern map</span>
+          </div>
+          <video autoplay muted loop playsinline preload="auto" width="1436" height="510"
+                 poster="media/method_panels/mexico_city_alignment_poster.webp"
+                 aria-label="Video, 16 seconds, looping, in three steps: the input map and the modern map side by side; (1) fine-tuned DINOv3 matches shoot out between them all at once; (2) the input map moves and warps onto the modern map by the affine fit; (3) it stays as an overlay, and a round lens opens on the city centre and glides at a steady pace past the rail yards and the north-western outskirts to the Chapultepec lake and park and on to the southern outskirts, showing the input map above its diagonal and the modern map below, magnified two times.">
+            <source src="media/method_panels/mexico_city_alignment_video.mp4" type="video/mp4">
+            <source src="media/method_panels/mexico_city_alignment_video.webm" type="video/webm">
+            <img src="media/method_panels/mexico_city_alignment_poster.webp" width="1436" height="510" alt="The input map beside the modern map, with the input map laid over the modern map and a round lens over the city centre that shows the input map above its diagonal and the modern map below.">
+          </video>
+          <script>(function (v) { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.removeAttribute('autoplay'); v.pause(); } })(document.currentScript.previousElementSibling);</script>
+          <div class="video-controls">
+            <button type="button" class="video-toggle" data-video-toggle>Pause</button>
+            <span class="video-phases" role="group" aria-label="Jump to a step of the video">
+              <button type="button" data-video-phase data-t="0.5">1 · Match features</button>
+              <button type="button" data-video-phase data-t="2.4">2 · Fit the affine map</button>
+              <button type="button" data-video-phase data-t="4.4">3 · Overlay</button>
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="container">
+    <h3 class="sub-title" id="why-finetune">Fine-tuning DINOv3 on <span class="sc">Atlas through Time</span></h3>
+    <p class="justified">Features pre-trained on internet photos do not transfer to maps drawn in different eras. We fine-tune DINOv3 on the ground control points of our training split, using <b>contrastive learning</b>, where features of corresponding points are pulled together while those of the other points are pushed farther apart.</p>
+  </div>
+  <div class="container">
+    <div class="panel">
+      <h3 class="panel-title">Contrastive Fine-tuning: Feature Similarity</h3>
+      <p class="panel-lead"><b>Hover over a star</b> to compare the feature responses before and after fine-tuning. <b>Click or tap a star</b> to pin it. Select it again to resume hovering. After fine-tuning, the strongest response is more concentrated around the ground-truth match.</p>
+      <div class="widget-box"><div id="similarity"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<section id="results" aria-labelledby="results-title">
+  <div class="container">
+    <h2 class="section-title" id="results-title">Experimental Results</h2>
+    <div class="panel" id="test-splits-panel">
+      <h3 class="panel-title">Three Test Splits</h3>
+      <div class="split-intro">
+        <p class="panel-lead">We consider three evaluation schemes, where the test maps are aligned to a different kind of <b>reference map</b> in each case:</p>
+        <ul class="split-defs">
+          <li><b>Standard:</b> aligned to the modern map, in the OpenStreetMap style used for training.</li>
+          <li><b>Cross-Style:</b> aligned to the same modern map rendered in one of ten other styles.</li>
+          <li><b>Cross-Era:</b> aligned to another test map of the same place from a different era.</li>
+        </ul>
+      </div>
+      <div class="widget-box"><div id="test-splits"></div></div>
+    </div>
+
+    <div class="panel" id="method-comparison">
+      <h3 class="panel-title">Alignment Accuracy by Method</h3>
+      <p class="panel-lead"><span class="sc">MapAligner</span> outperforms the baselines on <b>all three test splits</b> and in <b>end to end performance</b>.</p>
+      <h4 class="chart-title">PCK@2% on the test splits and end to end (E2E), higher is better</h4>
+      <div class="widget-box"><div id="method-chart"></div></div>
+    </div>
+
+    <div class="panel" id="visualization">
+      <h3 class="panel-title">Interactive Comparisons</h3>
+      <p class="panel-lead">Compare <span class="sc">MapAligner</span>, pre-trained DINOv3 and LoFTR. <b>PCK@2%</b> is the share of points aligned within 2% of the reference map’s diagonal. <b>Median error</b> is also a percentage of that diagonal.</p>
+      <div class="widget-box"><div id="compare"></div></div>
+    </div>
+
+    <div class="panel" id="bootstrapping">
+      <h3 class="panel-title">Bootstrapping Performance with Pseudo-labels</h3>
+      <p class="panel-lead"><span class="sc">MapAligner</span> can provide <b>pseudo-labels</b> for the dataset’s maps that lack reliable ground-truth points. By augmenting the training set with these labels, we find the model performance to improve across <b>every test split</b> and <b>end to end</b>.</p>
+      <h4 class="chart-title">PCK@1% on the test splits and end to end (E2E), higher is better</h4>
+      <div class="widget-box"><div id="pseudo-label-chart"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<section id="applications" aria-labelledby="applications-title">
+  <div class="container">
+    <h2 class="section-title" id="applications-title">Applications</h2>
+    <p class="justified">Since <span class="sc">MapAligner</span> can place maps from different eras into a common coordinate frame, it enables direct comparison of maps drawn across time to create <b>timelapses</b> or <b>visual storyboards</b> of historical events.</p>
+  </div>
+  <div class="container">
+    <div class="panel">
+      <h3 class="panel-title">Map Timelapses</h3>
+      <p class="panel-lead">Play the maps in <b>chronological order</b>. Scroll to zoom and drag to follow the same area across years.</p>
+      <div class="widget-box"><div id="app-timelapse"></div></div>
+    </div>
+    <div class="panel">
+      <h3 class="panel-title">Map Storytelling</h3>
+      <p class="panel-lead">From maps aligned by <span class="sc">MapAligner</span> and a short event description, we use a <b>multimodal LLM</b> (GPT-6.2 Astra) to <b>draft a story</b> connecting landmarks on the maps with those explained in the description. Point at a date, a sentence or a map to light up what belongs together, or <b>click a place</b> to find it in the text and on the maps.</p>
+      <div class="widget-box"><div id="app-story"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<section id="acknowledgments" aria-labelledby="ack-title">
+  <div class="container">
+    <h2 class="title" id="ack-title" style="font-size:1.6rem">Acknowledgments</h2>
+    <p class="justified ack">This work was partially supported by the Empire AI Postdoctoral Fellowship. It also utilized computational resources provided by the Cornell G3 AI computing cluster. Access to these resources was supported in part through the Cornell AI Initiative. We gratefully acknowledge use of the research computing resources of the Empire AI Consortium, Inc, with support from Empire State Development of the State of New York, the Simons Foundation, and the Secunda Family Foundation. We thank Nicola Camerlenghi, Erik Steiner, Angelina Wang, Giovanni Svevo for the helpful discussions.</p>
+  </div>
+</section>
+
+<section id="bibtex" aria-labelledby="bibtex-title">
+  <div class="container">
+    <h2 class="title" id="bibtex-title" style="font-size:1.6rem">BibTeX</h2>
+    <pre><button class="button is-outlined copy-btn" type="button" data-copy="bibtex-code">Copy</button><code id="bibtex-code">@article{zhou2026where,
+  title   = {Where on Earth Was That? Aligning Maps through Time},
+  author  = {Zhou, Hua and Kim, Junho and Cho, Junhyeong and Averbuch-Elor, Hadar},
+  journal = {arXiv preprint arXiv:},
+  year    = {}
+}</code></pre>
+  </div>
+</section>
+
+<section id="credits" aria-labelledby="credits-title">
+  <div class="container">
+    <!-- 2026-12-10 comments: folded until the reader opens it, like the map credit lists; a link into it opens it
+         (static/init_page_widgets.js) -->
+    <details class="credits-fold" id="credits-fold">
+    <summary><h2 class="title" id="credits-title" style="font-size:1.6rem">Credits</h2></summary>
+    <div id="sources" aria-labelledby="sources-title">
+      <h3 class="credits-sub" id="sources-title">Sources</h3>
+      <p class="justified">The map stories were drafted by GPT-6.2 Astra from the aligned maps and an event description, and checked against these sources.</p>
+      <div id="story-sources" aria-labelledby="sources-title"></div>
+    </div>
+    <div id="map-credits" aria-labelledby="map-credits-title">
+      <h3 class="credits-sub" id="map-credits-title">Map Credits</h3>
+      <p class="justified">Each entry links to the corresponding map on MapWarper or Wikimedia Commons.</p>
+      <details class="credits-group" id="map-credits-page">
+        <summary>Maps on this page (<span data-credit-count="page"></span>)</summary>
+        <div id="map-credits-page-list"></div>
+      </details>
+      <details class="credits-group" id="map-credits-paper">
+        <summary>Maps in the paper (<span data-credit-count="paper"></span>)</summary>
+        <div id="map-credits-paper-list"></div>
+      </details>
+      <details class="credits-group" id="map-credits-supplement">
+        <summary>Maps in the supplementary figures (<span data-credit-count="supplement"></span>)</summary>
+        <div id="map-credits-supplement-list"></div>
+      </details>
+    </div>
+    <div id="modern-map-credits" aria-labelledby="modern-map-credits-title">
+      <h3 class="credits-sub" id="modern-map-credits-title">Modern Maps</h3>
+      <p class="justified">Modern maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Cross-Style references: vector tiles © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>; styles by MapTiler and OpenMapTiles contributors (derived from Mapbox Open Styles, CartoDB/Stamen designs and Stamen Toner) and OSM Liberty (Maputnik). Full notices: <a href="static/map_style_credits.txt">map style credits</a>.</p>
+    </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>This website adapts the <a href="https://nerfies.github.io/">Nerfies website</a> under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The maps have their own credits and licenses.</p>
+  </div>
+</footer>
+
+<script src="static/viewer_data/benchmark_examples.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/city_timelapses.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/map_stories.js?v=2026-12-23.4"></script>
+<script src="static/viewer_data/method_panels.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/similarity_queries.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/pseudo_label_results.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/dataset_viewer.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/test_split_row.js?v=2026-12-22.6"></script>
+<script src="static/viewer_data/map_credits.js?v=2026-12-24.4"></script>
+<script src="static/map_widgets.js?v=2026-12-24.3"></script>
+<script src="static/init_page_widgets.js?v=2026-12-24.3"></script>
+</body>
+</html>
